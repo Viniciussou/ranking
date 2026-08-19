@@ -1712,11 +1712,33 @@ async function adicionarPessoa(){
 
 
   const valor =
-    Number(
+    converterValorBR(
       document.getElementById(
         "inputValor"
       ).value
     );
+
+  function converterValorBR(valor){
+  
+    if (valor === null || valor === undefined || valor === "") {
+      return 0;
+    }
+  
+    valor = String(valor).trim();
+      
+    // Remove R$, caso exista
+    valor = valor.replace(/R\$\s?/g, "");
+  
+    // Remove pontos de milhar
+    valor = valor.replace(/\./g, "");
+  
+    // Troca vírgula decimal por ponto
+    valor = valor.replace(",", ".");
+  
+    const numero = parseFloat(valor);
+  
+    return Number.isFinite(numero) ? numero : 0;
+  }  
 
 
   erro.textContent =
