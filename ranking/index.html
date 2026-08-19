@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ranking da Campanha</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#0B0F1A;
+  --bg-soft:#10151F;
+  --card:#131A28;
+  --card-line:#232C3D;
+
+  --gold:#D4AF37;
+  --silver:#B8C0CC;
+  --bronze:#C97B4A;
+
+  --teal:#2DD4BF;
+  --text:#EDEFF3;
+  --text-dim:#8A93A6;
+
+  --danger:#F87171;
+  --success:#34D399;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html,
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+body{
+  background:
+    radial-gradient(
+      circle at 15% 0%,
+      rgba(45,212,191,0.08),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(212,175,55,0.10),
+      transparent 45%
+    ),
+    var(--bg);
+
+  padding:48px 20px 100px;
+}
+
+button,
+input{
+  font-family:'Inter',sans-serif;
+}
+
+button{
+  cursor:pointer;
+}
+
+.wrap{
+  max-width:760px;
+  margin:0 auto;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.eyebrow{
+  font-size:12px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--teal);
+  font-weight:600;
+}
+
+h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(42px,9vw,68px);
+  letter-spacing:.02em;
+  line-height:1;
+  margin:10px 0 8px;
+  color:var(--text);
+}
+
+header p{
+  color:var(--text-dim);
+  font-size:14px;
+}
+
+/* =========================================================
+   CONTROLES
+========================================================= */
+
+.controles{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+
+.busca{
+  flex:1;
+  min-width:200px;
+}
+
+.busca input{
+  width:100%;
+
+  background:var(--card);
+
+  border:1px solid var(--card-line);
+
+  border-radius:10px;
+
+  padding:11px 13px;
+
+  color:var(--text);
+
+  outline:none;
+
+  font-size:14px;
+}
+
+.busca input:focus{
+  border-color:var(--teal);
+}
+
+.btn-controle{
+  background:var(--card);
+
+  color:var(--text-dim);
+
+  border:1px solid var(--card-line);
+
+  border-radius:10px;
+
+  padding:10px 13px;
+
+  font-size:12px;
+
+  font-weight:600;
+}
+
+.btn-controle:hover{
+  border-color:var(--teal);
+  color:var(--teal);
+}
+
+/* =========================================================
+   ESTATÍSTICAS
+========================================================= */
+
+.estatisticas{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:25px;
+}
+
+.estatistica{
+  background:var(--card);
+
+  border:1px solid var(--card-line);
+
+  border-radius:12px;
+
+  padding:14px;
+
+  text-align:center;
+}
+
+.estatistica .numero{
+  font-family:'Bebas Neue',sans-serif;
+
+  font-size:28px;
+
+  color:var(--teal);
+}
+
+.estatistica .titulo{
+  color:var(--text-dim);
+
+  font-size:10px;
+
+  text-transform:uppercase;
+
+  letter-spacing:.08em;
+
+  margin-top:3px;
+}
+
+/* =========================================================
+   PODIUM
+========================================================= */
+
+.podium{
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr 1fr;
+
+  align-items:end;
+
+  gap:12px;
+
+  margin:40px 0 48px;
+}
+
+.pod{
+  background:
+    linear-gradient(
+      180deg,
+      var(--card),
+      var(--bg-soft)
+    );
+
+  border:1px solid var(--card-line);
+
+  border-radius:
+    14px 14px 6px 6px;
+
+  padding:20px 12px 16px;
+
+  text-align:center;
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+.pod::before{
+  content:'';
+
+  position:absolute;
+
+  inset:0;
+
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      rgba(255,255,255,.06),
+      transparent 60%
+    );
+}
+
+.pod .rank-num{
+  font-family:'Bebas Neue',sans-serif;
+
+  font-size:46px;
+
+  line-height:1;
+
+  opacity:.9;
+}
+
+.pod.first{
+  order:2;
+
+  padding-top:8px;
+
+  transform:
+    translateY(-14px);
+
+  border-color:
+    rgba(212,175,55,.5);
+
+  box-shadow:
+    0 0 40px
+    rgba(212,175,55,.12);
+}
+
+.pod.second{
+  order:1;
+}
+
+.pod.third{
+  order:3;
+}
+
+.pod.first .rank-num{
+  color:var(--gold);
+
+  font-size:58px;
+}
+
+.pod.second .rank-num{
+  color:var(--silver);
+}
+
+.pod.third .rank-num{
+  color:var(--bronze);
+}
+
+.pod .nome{
+  font-weight:700;
+
+  font-size:15px;
+
+  margin-top:6px;
+
+  word-break:break-word;
+}
+
+.pod .valor{
+  font-size:13px;
+
+  color:var(--text-dim);
+
+  margin-top:4px;
+
+  font-variant-numeric:
+    tabular-nums;
+}
+
+.pod.first .valor{
+  color:var(--gold);
+
+  font-weight:600;
+}
+
+.medal{
+  display:inline-block;
+
+  margin-top:8px;
+
+  font-size:11px;
+
+  letter-spacing:.1em;
+
+  text-transform:uppercase;
+
+  color:var(--text-dim);
+}
+
+/* =========================================================
+   LISTA
+========================================================= */
+
+.list{
+  background:var(--card);
+
+  border:1px solid var(--card-line);
+
+  border-radius:16px;
+
+  overflow:hidden;
+}
+
+.row{
+  display:flex;
+
+  align-items:center;
+
+  gap:14px;
+
+  padding:16px 20px;
+
+  border-bottom:
+    1px solid var(--card-line);
+
+  position:relative;
+}
+
+.row:last-child{
+  border-bottom:none;
+}
+
+.row .pos{
+  font-family:'Bebas Neue',sans-serif;
+
+  font-size:30px;
+
+  color:var(--card-line);
+
+  -webkit-text-stroke:
+    1px var(--text-dim);
+
+  width:42px;
+
+  text-align:center;
+
+  flex-shrink:0;
+}
+
+.row .info{
+  flex:1;
+
+  min-width:0;
+}
+
+.row .nome{
+  font-weight:600;
+
+  font-size:15px;
+
+  white-space:nowrap;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+}
+
+.row .barra{
+  height:4px;
+
+  border-radius:2px;
+
+  background:var(--card-line);
+
+  margin-top:8px;
+
+  overflow:hidden;
+}
+
+.row .barra span{
+  display:block;
+
+  height:100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--teal),
+      var(--gold)
+    );
+
+  border-radius:2px;
+}
+
+.row .valor{
+  font-weight:700;
+
+  font-size:14px;
+
+  font-variant-numeric:
+    tabular-nums;
+
+  flex-shrink:0;
+}
+
+.acoes{
+  display:flex;
+
+  gap:6px;
+}
+
+.btn-editar,
+.btn-excluir{
+  border:1px solid var(--card-line);
+
+  background:transparent;
+
+  border-radius:7px;
+
+  padding:6px 8px;
+
+  font-size:11px;
+}
+
+.btn-editar{
+  color:var(--teal);
+}
+
+.btn-excluir{
+  color:var(--danger);
+}
+
+.btn-editar:hover{
+  background:
+    rgba(45,212,191,.08);
+}
+
+.btn-excluir:hover{
+  background:
+    rgba(248,113,113,.08);
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status{
+  text-align:center;
+
+  color:var(--text-dim);
+
+  padding:40px 20px;
+
+  font-size:14px;
+}
+
+.status.erro{
+  color:var(--danger);
+}
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.rodape{
+  text-align:center;
+
+  margin-top:28px;
+
+  font-size:12px;
+
+  color:var(--text-dim);
+}
+
+/* =========================================================
+   FAB
+========================================================= */
+
+.fab{
+  position:fixed;
+
+  right:20px;
+
+  bottom:20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--teal),
+      #1AAE9C
+    );
+
+  color:#06251F;
+
+  border:none;
+
+  font-weight:700;
+
+  font-size:14px;
+
+  padding:14px 20px;
+
+  border-radius:999px;
+
+  box-shadow:
+    0 8px 24px
+    rgba(45,212,191,.35);
+
+  z-index:20;
+}
+
+.fab:hover{
+  filter:brightness(1.08);
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal-fundo{
+  display:none;
+
+  position:fixed;
+
+  inset:0;
+
+  background:
+    rgba(5,7,12,.72);
+
+  backdrop-filter:
+    blur(3px);
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:20px;
+
+  z-index:50;
+}
+
+.modal-fundo.aberto{
+  display:flex;
+}
+
+.modal{
+  background:var(--card);
+
+  border:1px solid var(--card-line);
+
+  border-radius:16px;
+
+  padding:24px;
+
+  width:100%;
+
+  max-width:380px;
+}
+
+.modal h2{
+  font-family:'Bebas Neue',sans-serif;
+
+  font-size:28px;
+
+  letter-spacing:.02em;
+
+  margin-bottom:18px;
+}
+
+.campo{
+  margin-bottom:14px;
+}
+
+.campo label{
+  display:block;
+
+  font-size:12px;
+
+  color:var(--text-dim);
+
+  margin-bottom:6px;
+}
+
+.campo input{
+  width:100%;
+
+  background:var(--bg-soft);
+
+  border:1px solid var(--card-line);
+
+  border-radius:8px;
+
+  padding:11px 12px;
+
+  color:var(--text);
+
+  font-size:14px;
+
+  outline:none;
+}
+
+.campo input:focus{
+  border-color:var(--teal);
+}
+
+.modal-erro{
+  color:var(--danger);
+
+  font-size:12px;
+
+  min-height:16px;
+
+  margin-bottom:6px;
+}
+
+.modal-botoes{
+  display:flex;
+
+  gap:10px;
+
+  margin-top:8px;
+}
+
+.modal-botoes button{
+  flex:1;
+
+  padding:11px;
+
+  border-radius:8px;
+
+  font-weight:600;
+
+  font-size:14px;
+}
+
+.btn-secundario{
+  background:transparent;
+
+  border:1px solid var(--card-line);
+
+  color:var(--text-dim);
+}
+
+.btn-primario{
+  background:var(--teal);
+
+  color:#06251F;
+
+  border:none;
+}
+
+.btn-primario:disabled{
+  opacity:.6;
+
+  cursor:default;
+}
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+  position:fixed;
+
+  left:50%;
+
+  bottom:25px;
+
+  transform:
+    translateX(-50%)
+    translateY(20px);
+
+  background:var(--card);
+
+  border:1px solid var(--card-line);
+
+  color:var(--text);
+
+  padding:11px 17px;
+
+  border-radius:999px;
+
+  font-size:13px;
+
+  opacity:0;
+
+  pointer-events:none;
+
+  transition:.25s;
+
+  z-index:100;
+}
+
+.toast.mostrar{
+  opacity:1;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media(max-width:650px){
+
+  body{
+    padding:
+      30px 12px 100px;
+  }
+
+  .estatisticas{
+    grid-template-columns:1fr;
+  }
+
+  .podium{
+    gap:7px;
+  }
+
+  .pod{
+    padding-left:7px;
+    padding-right:7px;
+  }
+
+  .pod .nome{
+    font-size:12px;
+  }
+
+  .pod .rank-num{
+    font-size:36px;
+  }
+
+  .pod.first .rank-num{
+    font-size:46px;
+  }
+
+  .row{
+    padding:14px 12px;
+    gap:8px;
+  }
+
+  .row .pos{
+    width:30px;
+    font-size:25px;
+  }
+
+  .row .nome{
+    font-size:13px;
+  }
+
+  .row .valor{
+    font-size:12px;
+  }
+
+  .acoes{
+    flex-direction:column;
+  }
+
+  .btn-editar,
+  .btn-excluir{
+    padding:5px;
+  }
+
+  .controles{
+    flex-direction:column;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <!-- =====================================================
+       CABEÇALHO
+  ====================================================== -->
+
+  <header>
+
+    <div class="eyebrow">
+      Ranking em tempo real
+    </div>
+
+    <h1>
+      QUEM ESTÁ NO TOPO
+    </h1>
+
+    <p>
+      Classificação por valor contribuído na campanha
+    </p>
+
+  </header>
+
+
+  <!-- =====================================================
+       CONTROLES
+  ====================================================== -->
+
+  <div class="controles">
+
+    <div class="busca">
+
+      <input
+        id="inputBusca"
+        type="search"
+        placeholder="Pesquisar apoiador..."
+        autocomplete="off"
+      >
+
+    </div>
+
+    <button
+      class="btn-controle"
+      onclick="carregarRanking()"
+    >
+      ↻ Atualizar
+    </button>
+
+  </div>
+
+
+  <!-- =====================================================
+       ESTATÍSTICAS
+  ====================================================== -->
+
+  <div class="estatisticas">
+
+    <div class="estatistica">
+
+      <div
+        id="totalPessoas"
+        class="numero"
+      >
+        0
+      </div>
+
+      <div class="titulo">
+        Apoiadores
+      </div>
+
+    </div>
+
+
+    <div class="estatistica">
+
+      <div
+        id="totalValor"
+        class="numero"
+      >
+        R$ 0,00
+      </div>
+
+      <div class="titulo">
+        Total arrecadado
+      </div>
+
+    </div>
+
+
+    <div class="estatistica">
+
+      <div
+        id="mediaValor"
+        class="numero"
+      >
+        R$ 0,00
+      </div>
+
+      <div class="titulo">
+        Média
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       PÓDIO
+  ====================================================== -->
+
+  <div
+    id="podium"
+    class="podium"
+    style="display:none;"
+  ></div>
+
+
+  <!-- =====================================================
+       LISTA
+  ====================================================== -->
+
+  <div
+    id="lista"
+    class="list"
+  ></div>
+
+
+  <div
+    id="status"
+    class="status"
+  >
+    Conectando ao banco de dados...
+  </div>
+
+
+  <!-- =====================================================
+       RODAPÉ
+  ====================================================== -->
+
+  <div class="rodape">
+
+    <span id="atualizado"></span>
+
+  </div>
+
+</div>
+
+
+<!-- =======================================================
+     BOTÃO ADICIONAR
+======================================================== -->
+
+<button
+  id="btnAbrirModal"
+  class="fab"
+  onclick="abrirModal()"
+>
+  + Adicionar apoiador
+</button>
+
+
+<!-- =======================================================
+     MODAL
+======================================================== -->
+
+<div
+  id="modalFundo"
+  class="modal-fundo"
+>
+
+  <div class="modal">
+
+    <h2 id="tituloModal">
+      Novo apoiador
+    </h2>
+
+
+    <div class="campo">
+
+      <label for="inputNome">
+        Nome
+      </label>
+
+      <input
+        id="inputNome"
+        type="text"
+        placeholder="Ex: João Silva"
+        maxlength="60"
+      >
+
+    </div>
+
+
+    <div class="campo">
+
+      <label for="inputValor">
+        Valor pago (R$)
+      </label>
+
+      <input
+        id="inputValor"
+        type="number"
+        min="0"
+        step="0.01"
+        placeholder="Ex: 150"
+      >
+
+    </div>
+
+
+    <div
+      id="modalErro"
+      class="modal-erro"
+    ></div>
+
+
+    <div class="modal-botoes">
+
+      <button
+        class="btn-secundario"
+        onclick="fecharModal()"
+      >
+        Cancelar
+      </button>
+
+      <button
+        id="btnSalvar"
+        class="btn-primario"
+        onclick="adicionarPessoa()"
+      >
+        Salvar
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =======================================================
+     TOAST
+======================================================== -->
+
+<div
+  id="toast"
+  class="toast"
+></div>
+
+
+<script>
+
+/*
+============================================================
+CONFIGURAÇÃO DA API
+
+Como o HTML está dentro da Vercel, não precisamos colocar
+domínio nenhum aqui.
+
+A chamada será:
+
+/api/ranking
+
+Não coloque MongoDB URI, usuário ou senha aqui.
+============================================================
+*/
+
+const API_URL = "/api/ranking";
+
+
+let apoiadores = [];
+
+let apoiadorEditando = null;
+
+
+/* =========================================================
+   FORMATAÇÃO DE VALOR
+========================================================= */
+
+function formatarValor(valor){
+
+  return Number(valor || 0).toLocaleString(
+    "pt-BR",
+    {
+      style:"currency",
+      currency:"BRL"
+    }
+  );
+
+}
+
+
+/* =========================================================
+   MEDALHAS
+========================================================= */
+
+function medalhaLabel(pos){
+
+  if(pos === 1){
+    return "Ouro";
+  }
+
+  if(pos === 2){
+    return "Prata";
+  }
+
+  if(pos === 3){
+    return "Bronze";
+  }
+
+  return "";
+
+}
+
+
+/* =========================================================
+   SEGURANÇA HTML
+========================================================= */
+
+function escapeHtml(str){
+
+  const div =
+    document.createElement("div");
+
+  div.textContent =
+    String(str ?? "");
+
+  return div.innerHTML;
+
+}
+
+
+/* =========================================================
+   CARREGAR RANKING
+========================================================= */
+
+async function carregarRanking(){
+
+  const statusEl =
+    document.getElementById("status");
+
+
+  try{
+
+    statusEl.style.display =
+      "block";
+
+    statusEl.className =
+      "status";
+
+    statusEl.textContent =
+      "Conectando ao banco de dados...";
+
+
+    const resposta =
+      await fetch(
+        API_URL +
+        "?t=" +
+        Date.now(),
+        {
+          method:"GET",
+
+          headers:{
+            "Accept":
+              "application/json"
+          },
+
+          cache:"no-store"
+        }
+      );
+
+
+    let data;
+
+
+    try{
+
+      data =
+        await resposta.json();
+
+    }catch{
+
+      throw new Error(
+        "A API não retornou JSON válido."
+      );
+
+    }
+
+
+    if(!resposta.ok){
+
+      throw new Error(
+        data.error ||
+        "Erro ao consultar o banco."
+      );
+
+    }
+
+
+    apoiadores =
+      Array.isArray(
+        data.documents
+      )
+        ? data.documents
+        : [];
+
+
+    apoiadores.sort(
+      (a,b)=>
+        Number(b.valor || 0) -
+        Number(a.valor || 0)
+    );
+
+
+    renderizar();
+
+    atualizarEstatisticas();
+
+
+    statusEl.style.display =
+      "none";
+
+
+    document.getElementById(
+      "atualizado"
+    ).textContent =
+      "Última atualização: " +
+      new Date().toLocaleTimeString(
+        "pt-BR"
+      );
+
+
+  }catch(error){
+
+    console.error(
+      "Erro no ranking:",
+      error
+    );
+
+
+    statusEl.className =
+      "status erro";
+
+
+    statusEl.style.display =
+      "block";
+
+
+    statusEl.innerHTML = `
+      Não foi possível conectar ao banco.<br>
+      <small>
+        ${escapeHtml(error.message)}
+      </small>
+    `;
+
+  }
+
+}
+
+
+/* =========================================================
+   RENDERIZAR
+========================================================= */
+
+function renderizar(){
+
+  const podium =
+    document.getElementById(
+      "podium"
+    );
+
+
+  const lista =
+    document.getElementById(
+      "lista"
+    );
+
+
+  const campoBusca =
+    document.getElementById(
+      "inputBusca"
+    );
+
+
+  const busca =
+    campoBusca
+      ? campoBusca.value
+          .trim()
+          .toLowerCase()
+      : "";
+
+
+  podium.innerHTML = "";
+
+  lista.innerHTML = "";
+
+
+  const pessoas =
+    apoiadores.filter(
+      pessoa => {
+
+        if(!busca){
+          return true;
+        }
+
+        return String(
+          pessoa.nome || ""
+        )
+          .toLowerCase()
+          .includes(busca);
+
+      }
+    );
+
+
+  if(pessoas.length === 0){
+
+    podium.style.display =
+      "none";
+
+
+    lista.innerHTML = `
+
+      <div class="status">
+
+        ${
+          busca
+            ? "Nenhum apoiador encontrado."
+            : "Nenhum apoiador cadastrado ainda."
+        }
+
+      </div>
+
+    `;
+
+
+    return;
+
+  }
+
+
+  const maiorValor =
+    Number(
+      pessoas[0].valor
+    ) || 1;
+
+
+  /* =======================================================
+     PÓDIO
+  ======================================================== */
+
+  const top3 =
+    pessoas.slice(0,3);
+
+
+  if(top3.length > 0){
+
+    podium.style.display =
+      "grid";
+
+
+    const classes = [
+      "first",
+      "second",
+      "third"
+    ];
+
+
+    top3.forEach(
+      (pessoa,index)=>{
+
+        const div =
+          document.createElement(
+            "div"
+          );
+
+
+        div.className =
+          "pod " +
+          classes[index];
+
+
+        div.innerHTML = `
+
+          <div class="rank-num">
+            ${index + 1}
+          </div>
+
+          <div class="nome">
+            ${escapeHtml(
+              pessoa.nome ||
+              "Sem nome"
+            )}
+          </div>
+
+          <div class="valor">
+            ${formatarValor(
+              pessoa.valor
+            )}
+          </div>
+
+          <div class="medal">
+            ${medalhaLabel(
+              index + 1
+            )}
+          </div>
+
+        `;
+
+
+        podium.appendChild(
+          div
+        );
+
+      }
+    );
+
+  }
+
+
+  /* =======================================================
+     LISTA COMPLETA
+  ======================================================== */
+
+  pessoas.forEach(
+    pessoa => {
+
+      const pos =
+        apoiadores.indexOf(
+          pessoa
+        ) + 1;
+
+
+      const valor =
+        Number(
+          pessoa.valor
+        ) || 0;
+
+
+      const porcentagem =
+        Math.max(
+          4,
+          Math.round(
+            (
+              valor /
+              maiorValor
+            ) * 100
+          )
+        );
+
+
+      const row =
+        document.createElement(
+          "div"
+        );
+
+
+      row.className =
+        "row";
+
+
+      row.innerHTML = `
+
+        <div class="pos">
+          ${pos}
+        </div>
+
+        <div class="info">
+
+          <div class="nome">
+            ${escapeHtml(
+              pessoa.nome ||
+              "Sem nome"
+            )}
+          </div>
+
+          <div class="barra">
+
+            <span
+              style="
+                width:${porcentagem}%;
+              "
+            ></span>
+
+          </div>
+
+        </div>
+
+        <div class="valor">
+
+          ${formatarValor(
+            valor
+          )}
+
+        </div>
+
+        <div class="acoes">
+
+          <button
+            class="btn-editar"
+            onclick="editarPessoa('${pessoa._id}')"
+          >
+            Editar
+          </button>
+
+          <button
+            class="btn-excluir"
+            onclick="excluirPessoa('${pessoa._id}')"
+          >
+            Excluir
+          </button>
+
+        </div>
+
+      `;
+
+
+      lista.appendChild(
+        row
+      );
+
+    }
+  );
+
+}
+
+
+/* =========================================================
+   ESTATÍSTICAS
+========================================================= */
+
+function atualizarEstatisticas(){
+
+  const total =
+    apoiadores.length;
+
+
+  const valorTotal =
+    apoiadores.reduce(
+      (total,pessoa)=>
+        total +
+        Number(
+          pessoa.valor || 0
+        ),
+      0
+    );
+
+
+  const media =
+    total > 0
+      ? valorTotal / total
+      : 0;
+
+
+  document.getElementById(
+    "totalPessoas"
+  ).textContent =
+    total;
+
+
+  document.getElementById(
+    "totalValor"
+  ).textContent =
+    formatarValor(
+      valorTotal
+    );
+
+
+  document.getElementById(
+    "mediaValor"
+  ).textContent =
+    formatarValor(
+      media
+    );
+
+}
+
+
+/* =========================================================
+   ABRIR MODAL
+========================================================= */
+
+function abrirModal(
+  pessoa = null
+){
+
+  apoiadorEditando =
+    pessoa
+      ? pessoa._id
+      : null;
+
+
+  document.getElementById(
+    "tituloModal"
+  ).textContent =
+    pessoa
+      ? "Editar apoiador"
+      : "Novo apoiador";
+
+
+  document.getElementById(
+    "inputNome"
+  ).value =
+    pessoa
+      ? pessoa.nome
+      : "";
+
+
+  document.getElementById(
+    "inputValor"
+  ).value =
+    pessoa
+      ? pessoa.valor
+      : "";
+
+
+  document.getElementById(
+    "modalErro"
+  ).textContent =
+    "";
+
+
+  document.getElementById(
+    "modalFundo"
+  ).classList.add(
+    "aberto"
+  );
+
+
+  setTimeout(
+    ()=>{
+      document.getElementById(
+        "inputNome"
+      ).focus();
+    },
+    100
+  );
+
+}
+
+
+/* =========================================================
+   FECHAR MODAL
+========================================================= */
+
+function fecharModal(){
+
+  document.getElementById(
+    "modalFundo"
+  ).classList.remove(
+    "aberto"
+  );
+
+
+  apoiadorEditando =
+    null;
+
+}
+
+
+/* =========================================================
+   ADICIONAR / EDITAR
+========================================================= */
+
+async function adicionarPessoa(){
+
+  const erro =
+    document.getElementById(
+      "modalErro"
+    );
+
+
+  const botao =
+    document.getElementById(
+      "btnSalvar"
+    );
+
+
+  const nome =
+    document.getElementById(
+      "inputNome"
+    ).value.trim();
+
+
+  const valor =
+    Number(
+      document.getElementById(
+        "inputValor"
+      ).value
+    );
+
+
+  erro.textContent =
+    "";
+
+
+  if(!nome){
+
+    erro.textContent =
+      "Digite o nome do apoiador.";
+
+    return;
+
+  }
+
+
+  if(
+    !Number.isFinite(valor) ||
+    valor < 0
+  ){
+
+    erro.textContent =
+      "Digite um valor válido.";
+
+    return;
+
+  }
+
+
+  botao.disabled =
+    true;
+
+
+  botao.textContent =
+    "Salvando...";
+
+
+  try{
+
+    let resposta;
+
+
+    /* =====================================================
+       EDITAR
+    ====================================================== */
+
+    if(apoiadorEditando){
+
+      resposta =
+        await fetch(
+          API_URL +
+          "?id=" +
+          encodeURIComponent(
+            apoiadorEditando
+          ),
+          {
+
+            method:"PUT",
+
+            headers:{
+              "Content-Type":
+                "application/json",
+
+              "Accept":
+                "application/json"
+            },
+
+            body:JSON.stringify({
+
+              nome:nome,
+
+              valor:valor
+
+            })
+
+          }
+        );
+
+    }
+
+
+    /* =====================================================
+       NOVO
+    ====================================================== */
+
+    else{
+
+      resposta =
+        await fetch(
+          API_URL,
+          {
+
+            method:"POST",
+
+            headers:{
+              "Content-Type":
+                "application/json",
+
+              "Accept":
+                "application/json"
+            },
+
+            body:JSON.stringify({
+
+              nome:nome,
+
+              valor:valor
+
+            })
+
+          }
+        );
+
+    }
+
+
+    let data;
+
+
+    try{
+
+      data =
+        await resposta.json();
+
+    }catch{
+
+      throw new Error(
+        "Resposta inválida da API."
+      );
+
+    }
+
+
+    if(!resposta.ok){
+
+      throw new Error(
+        data.error ||
+        "Não foi possível salvar."
+      );
+
+    }
+
+
+    fecharModal();
+
+
+    mostrarToast(
+      apoiadorEditando
+        ? "Apoiador atualizado."
+        : "Apoiador cadastrado."
+    );
+
+
+    await carregarRanking();
+
+
+  }catch(error){
+
+    console.error(error);
+
+
+    erro.textContent =
+      error.message;
+
+
+  }finally{
+
+    botao.disabled =
+      false;
+
+
+    botao.textContent =
+      "Salvar";
+
+  }
+
+}
+
+
+/* =========================================================
+   EDITAR
+========================================================= */
+
+function editarPessoa(id){
+
+  const pessoa =
+    apoiadores.find(
+      item =>
+        String(item._id) ===
+        String(id)
+    );
+
+
+  if(!pessoa){
+
+    alert(
+      "Apoiador não encontrado."
+    );
+
+    return;
+
+  }
+
+
+  abrirModal(
+    pessoa
+  );
+
+}
+
+
+/* =========================================================
+   EXCLUIR
+========================================================= */
+
+async function excluirPessoa(id){
+
+  const pessoa =
+    apoiadores.find(
+      item =>
+        String(item._id) ===
+        String(id)
+    );
+
+
+  if(!pessoa){
+
+    return;
+
+  }
+
+
+  const confirmar =
+    confirm(
+      `Deseja realmente excluir "${pessoa.nome}"?`
+    );
+
+
+  if(!confirmar){
+
+    return;
+
+  }
+
+
+  try{
+
+    const resposta =
+      await fetch(
+        API_URL +
+        "?id=" +
+        encodeURIComponent(
+          id
+        ),
+        {
+
+          method:"DELETE",
+
+          headers:{
+            "Accept":
+              "application/json"
+          }
+
+        }
+      );
+
+
+    let data;
+
+
+    try{
+
+      data =
+        await resposta.json();
+
+    }catch{
+
+      throw new Error(
+        "Resposta inválida da API."
+      );
+
+    }
+
+
+    if(!resposta.ok){
+
+      throw new Error(
+        data.error ||
+        "Não foi possível excluir."
+      );
+
+    }
+
+
+    mostrarToast(
+      "Apoiador excluído."
+    );
+
+
+    await carregarRanking();
+
+
+  }catch(error){
+
+    console.error(error);
+
+
+    alert(
+      "Erro ao excluir: " +
+      error.message
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimeout;
+
+
+function mostrarToast(
+  mensagem
+){
+
+  const toast =
+    document.getElementById(
+      "toast"
+    );
+
+
+  toast.textContent =
+    mensagem;
+
+
+  toast.classList.add(
+    "mostrar"
+  );
+
+
+  clearTimeout(
+    toastTimeout
+  );
+
+
+  toastTimeout =
+    setTimeout(
+      ()=>{
+        toast.classList.remove(
+          "mostrar"
+        );
+      },
+      2500
+    );
+
+}
+
+
+/* =========================================================
+   PESQUISA
+========================================================= */
+
+document
+  .getElementById(
+    "inputBusca"
+  )
+  .addEventListener(
+    "input",
+    renderizar
+  );
+
+
+/* =========================================================
+   ENTER NO VALOR
+========================================================= */
+
+document
+  .getElementById(
+    "inputValor"
+  )
+  .addEventListener(
+    "keydown",
+    event => {
+
+      if(
+        event.key ===
+        "Enter"
+      ){
+
+        adicionarPessoa();
+
+      }
+
+    }
+  );
+
+
+/* =========================================================
+   ENTER NO NOME
+========================================================= */
+
+document
+  .getElementById(
+    "inputNome"
+  )
+  .addEventListener(
+    "keydown",
+    event => {
+
+      if(
+        event.key ===
+        "Enter"
+      ){
+
+        document
+          .getElementById(
+            "inputValor"
+          )
+          .focus();
+
+      }
+
+    }
+  );
+
+
+/* =========================================================
+   FECHAR MODAL CLICANDO FORA
+========================================================= */
+
+document
+  .getElementById(
+    "modalFundo"
+  )
+  .addEventListener(
+    "click",
+    event => {
+
+      if(
+        event.target.id ===
+        "modalFundo"
+      ){
+
+        fecharModal();
+
+      }
+
+    }
+  );
+
+
+/* =========================================================
+   ESC
+========================================================= */
+
+document.addEventListener(
+  "keydown",
+  event => {
+
+    if(
+      event.key ===
+      "Escape"
+    ){
+
+      fecharModal();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   ATUALIZAÇÃO AUTOMÁTICA
+========================================================= */
+
+setInterval(
+  ()=>{
+    carregarRanking();
+  },
+  30000
+);
+
+
+/* =========================================================
+   INICIAR
+========================================================= */
+
+carregarRanking();
+
+</script>
+
+</body>
+</html>
